@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Phare de Kermor</title>
+    <meta
+      name="description"
+      content="Jeu d'enquête narrative et d'aventure interactive atmosphérique en HTML, CSS et JavaScript vanilla, avec rendu Canvas 2D, audio Web Audio synthétisé, sauvegarde automatique et 5 fins possibles."
+    />
+    <meta property="og:title" content="Le Phare de Kermor" />
+    <meta
+      property="og:description"
+      content="Novembre 1987. Le phare de Kermor s'est éteint, un cargo s'est échoué, et le gardien a disparu. Menez l'enquête dans un récit interactif aux cinq fins possibles."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <canvas id="scene-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+    <div id="transition-curtain" class="transition-curtain" aria-hidden="true"></div>
+
+    <div id="app" class="app-shell">
+      <!-- ÉCRAN TITRE -->
+      <section id="screen-title" class="screen screen-title is-active" aria-label="Écran titre">
+        <div class="title-scrim" aria-hidden="true"></div>
+        <div class="title-content">
+          <p class="title-kicker">Novembre 1987 · Finistère</p>
+          <h1 class="title-wordmark">Le Phare de Kermor</h1>
+          <p class="title-premise">
+            Trois jours après l’extinction de la lanterne, le cargo <em>L’Albatros</em> s’est échoué sur les récifs.
+            Vous avez reçu une seule carte postale du gardien disparu : « La lumière ne s’éteint pas pour rien. »
+          </p>
+
+          <div class="title-actions">
+            <button id="btn-continue" class="btn btn-primary" type="button" hidden>
+              Continuer
+            </button>
+            <button id="btn-new-game" class="btn btn-primary" type="button">
+              Nouvelle partie
+            </button>
+            <button id="btn-open-archive" class="btn btn-ghost" type="button">
+              Archives des fins
+            </button>
+          </div>
+
+          <p id="title-save-info" class="title-meta" hidden></p>
+        </div>
+
+        <footer class="title-footer">
+          <span>Enquête interactive</span>
+          <span aria-hidden="true">·</span>
+          <span>5 fins possibles</span>
+          <span aria-hidden="true">·</span>
+          <button id="btn-title-audio" class="text-link-btn" type="button">
+            Son : activé
+          </button>
+        </footer>
+      </section>
+
+      <!-- ÉCRAN DE JEU -->
+      <section id="screen-game" class="screen screen-game" aria-label="Jeu en cours" hidden>
+        <header class="game-topbar">
+          <div class="topbar-location">
+            <span id="hud-chapter" class="topbar-chapter">Acte I</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="hud-location" class="topbar-place">Quai de Kermor</span>
+          </div>
+
+          <div class="topbar-clock" aria-label="Heure et progression">
+            <span id="hud-time" class="mono-num">21 h 40</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="hud-progress" class="mono-num">0 %</span>
+          </div>
+
+          <nav class="topbar-actions" aria-label="Outils d'enquête">
+            <button id="btn-journal" class="nav-btn" type="button">
+              Journal
+              <span id="badge-clues" class="nav-count" hidden>0</span>
+            </button>
+            <button id="btn-inventory" class="nav-btn" type="button">
+              Inventaire
+              <span id="badge-items" class="nav-count" hidden>0</span>
+            </button>
+            <button id="btn-audio-toggle" class="nav-btn" type="button" aria-pressed="true">
+              Son
+            </button>
+            <button id="btn-menu" class="nav-btn nav-btn-accent" type="button">
+              Menu
+            </button>
+          </nav>
+        </header>
+
+        <main class="game-stage">
+          <!-- Zone interactive du décor 2D Canvas -->
+          <div id="viewport-frame" class="viewport-frame">
+            <div id="hotspot-layer" class="hotspot-layer" aria-label="Points d'observation dans la scène"></div>
+            <div class="viewport-vignette" aria-hidden="true"></div>
+            <div class="viewport-caption">
+              <span id="viewport-scene-label">Pluie battante sur la cale</span>
+              <span id="viewport-hotspot-hint" class="viewport-hint" hidden></span>
+            </div>
+            <div id="inspection-card" class="inspection-card" role="status" aria-live="polite" hidden>
+              <div class="inspection-card-head">
+                <strong id="inspection-title"></strong>
+                <button id="btn-close-inspection" class="icon-close-btn" type="button" aria-label="Fermer l'observation">×</button>
+              </div>
+              <p id="inspection-text"></p>
+            </div>
+          </div>
+
+          <!-- Panneau narratif principal -->
+          <article id="narrative-panel" class="narrative-panel" aria-live="polite">
+            <div class="narrative-header">
+              <div id="speaker-block" class="speaker-block" hidden>
+                <div id="speaker-avatar" class="speaker-avatar" aria-hidden="true"></div>
+                <div class="speaker-meta">
+                  <span id="speaker-name" class="speaker-name"></span>
+                  <span id="speaker-role" class="speaker-role"></span>
+                </div>
+              </div>
+              <div id="scene-mood-meta" class="scene-mood-meta"></div>
+            </div>
+
+            <div id="narrative-body" class="narrative-body" title="Cliquer pour afficher tout le texte"></div>
+
+            <div id="choices-container" class="choices-container" role="group" aria-label="Choix disponibles"></div>
+
+            <div class="narrative-footer">
+              <span id="save-indicator" class="save-indicator">Sauvegarde automatique active</span>
+              <button id="btn-skip-type" class="text-link-btn" type="button" hidden>
+                Afficher tout le texte
+              </button>
+            </div>
+          </article>
+        </main>
+      </section>
+
+      <!-- ÉCRAN DE FIN -->
+      <section id="screen-ending" class="screen screen-ending" aria-label="Fin de l'enquête" hidden>
+        <div class="ending-scrim" aria-hidden="true"></div>
+        <div class="ending-card">
+          <p id="ending-kicker" class="ending-kicker">Fin 1 sur 5 · Vérité révélée</p>
+          <h2 id="ending-title" class="ending-title">La Lumière Rallumée</h2>
+          <p id="ending-subtitle" class="ending-subtitle"></p>
+
+          <div id="ending-epilogue" class="ending-epilogue"></div>
+
+          <div class="ending-stats">
+            <div class="ending-stat">
+              <span class="ending-stat-label">Indices réunis</span>
+              <span id="ending-stat-clues" class="ending-stat-value mono-num">0</span>
+            </div>
+            <div class="ending-stat">
+              <span class="ending-stat-label">Objets gardés</span>
+              <span id="ending-stat-items" class="ending-stat-value mono-num">0</span>
+            </div>
+            <div class="ending-stat">
+              <span class="ending-stat-label">Décisions clés</span>
+              <span id="ending-stat-choices" class="ending-stat-value mono-num">0</span>
+            </div>
+            <div class="ending-stat">
+              <span class="ending-stat-label">Fins découvertes</span>
+              <span id="ending-stat-archive" class="ending-stat-value mono-num">1 / 5</span>
+            </div>
+          </div>
+
+          <div id="ending-relations" class="ending-relations"></div>
+
+          <div class="ending-actions">
+            <button id="btn-ending-restart" class="btn btn-primary" type="button">
+              Nouvelle enquête
+            </button>
+            <button id="btn-ending-archive" class="btn btn-ghost" type="button">
+              Voir les fins
+            </button>
+            <button id="btn-ending-title" class="btn btn-ghost" type="button">
+              Écran titre
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- MENU PAUSE -->
+    <div id="modal-menu" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+      <div class="modal-panel modal-panel-sm">
+        <div class="modal-header">
+          <h2 id="menu-title" class="modal-title">Menu</h2>
+          <button id="btn-close-menu" class="icon-close-btn" type="button" aria-label="Fermer le menu">×</button>
+        </div>
+        <div class="modal-body menu-body">
+          <div class="setting-row">
+            <span class="setting-label">Effets sonores</span>
+            <button id="btn-menu-audio" class="btn btn-subtle" type="button">Activé</button>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Vitesse du texte</span>
+            <div class="segmented-control" role="group" aria-label="Vitesse du texte">
+              <button class="seg-btn" type="button" data-speed="slow">Lente</button>
+              <button class="seg-btn" type="button" data-speed="normal">Normale</button>
+              <button class="seg-btn" type="button" data-speed="instant">Directe</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span class="setting-label">Ambiance visuelle</span>
+            <button id="btn-menu-motion" class="btn btn-subtle" type="button">Animée</button>
+          </div>
+
+          <hr class="divider" />
+
+          <p id="menu-save-meta" class="menu-meta">Dernière sauvegarde : —</p>
+
+          <div class="menu-stack">
+            <button id="btn-menu-resume" class="btn btn-primary" type="button">Reprendre</button>
+            <button id="btn-menu-save" class="btn btn-ghost" type="button">Sauvegarder maintenant</button>
+            <button id="btn-menu-archive" class="btn btn-ghost" type="button">Archives des fins</button>
+            <button id="btn-menu-restart" class="btn btn-ghost" type="button">Recommencer la partie</button>
+            <button id="btn-menu-title" class="btn btn-ghost" type="button">Revenir au titre</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JOURNAL & INVENTAIRE -->
+    <div id="modal-journal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="journal-title" hidden>
+      <div class="modal-panel modal-panel-lg">
+        <div class="modal-header">
+          <h2 id="journal-title" class="modal-title">Carnet de Claire Moreau</h2>
+          <button id="btn-close-journal" class="icon-close-btn" type="button" aria-label="Fermer le carnet">×</button>
+        </div>
+
+        <div class="modal-tabs" role="tablist" aria-label="Sections du carnet">
+          <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="clues">
+            Indices
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="items">
+            Inventaire
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="characters">
+            Personnages
+          </button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="history">
+            Chronologie
+          </button>
+        </div>
+
+        <div id="journal-content" class="modal-body journal-body" role="tabpanel"></div>
+      </div>
+    </div>
+
+    <!-- ARCHIVES DES FINS -->
+    <div id="modal-archive" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="archive-title" hidden>
+      <div class="modal-panel modal-panel-lg">
+        <div class="modal-header">
+          <h2 id="archive-title" class="modal-title">Archives des fins</h2>
+          <button id="btn-close-archive" class="icon-close-btn" type="button" aria-label="Fermer les archives">×</button>
+        </div>
+        <div id="archive-content" class="modal-body archive-body"></div>
+      </div>
+    </div>
+
+    <!-- CONFIRMATION DE NOUVELLE PARTIE -->
+    <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+      <div class="modal-panel modal-panel-sm">
+        <div class="modal-header">
+          <h2 id="confirm-title" class="modal-title">Recommencer l’enquête ?</h2>
+          <button id="btn-close-confirm" class="icon-close-btn" type="button" aria-label="Annuler">×</button>
+        </div>
+        <div class="modal-body">
+          <p id="confirm-message" class="confirm-text">
+            Votre sauvegarde en cours sera remplacée. Les fins déjà découvertes resteront conservées dans vos archives.
+          </p>
+          <div class="confirm-actions">
+            <button id="btn-confirm-cancel" class="btn btn-ghost" type="button">Annuler</button>
+            <button id="btn-confirm-ok" class="btn btn-primary" type="button">Recommencer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS DISCRÈTES -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

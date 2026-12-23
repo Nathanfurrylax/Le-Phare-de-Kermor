@@ -1,0 +1,6 @@
+{
+  "name": "Le Phare de Kermor",
+  "description": "Jeu d'enquête narrative et d'aventure interactive atmosphérique en HTML, CSS et JavaScript vanilla, avec rendu Canvas 2D, audio Web Audio synthétisé, sauvegarde automatique et 5 fins possibles.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
