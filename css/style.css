@@ -1245,3 +1245,368 @@ button:focus-visible,
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===========================
+   PIÈCES VISUELLES & ACCORDEUR RADIO
+   =========================== */
+.viewport-backdrop-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+  filter: contrast(1.06) saturate(0.88);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inspection-media-wrap {
+  margin: 0.5rem 0 0.65rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #0b1116;
+  aspect-ratio: 16 / 10;
+}
+
+.inspection-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.inspection-action-btn {
+  margin-top: 0.7rem;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Accordeur radio analogique */
+.radio-tuner-panel {
+  background: rgba(10, 20, 25, 0.92);
+  border: 1px solid rgba(111, 167, 173, 0.36);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.35rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.tuner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.tuner-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tuner-status {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.tuner-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.tuner-freq {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--sea);
+}
+
+.tuner-signal {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tuner-signal.is-locked {
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+
+.tuner-canvas {
+  width: 100%;
+  height: 84px;
+  display: block;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(111, 167, 173, 0.22);
+  background: #060d11;
+}
+
+.tuner-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.tuner-bound {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.tuner-slider {
+  flex: 1;
+  accent-color: var(--sea);
+  height: 28px;
+  cursor: pointer;
+}
+
+.tuner-transcript {
+  margin: 0.15rem 0 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: rgba(214, 152, 78, 0.09);
+  border: 1px solid var(--border-accent);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+/* Galerie visuelle dans le Journal (Indices & Inventaire) */
+.evidence-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.evidence-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: rgba(20, 31, 40, 0.62);
+  overflow: hidden;
+  transition: border-color 160ms var(--ease-out), transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.evidence-card:hover {
+  border-color: var(--border-accent);
+  background: rgba(28, 42, 54, 0.85);
+  transform: translateY(-2px);
+}
+
+.evidence-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0c141a;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.evidence-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 240ms var(--ease-out);
+}
+
+.evidence-card:hover .evidence-card-media img {
+  transform: scale(1.03);
+}
+
+.evidence-card-body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.evidence-card-meta {
+  font-size: 0.78rem;
+  color: var(--accent-bright);
+}
+
+.evidence-card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.evidence-card-desc {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.evidence-card-cta {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(231, 176, 109, 0.45);
+  text-underline-offset: 3px;
+}
+
+/* Visionneuse d'indice (Table d'examen) */
+.evidence-stamp {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  color: var(--accent-bright);
+  letter-spacing: 0.04em;
+}
+
+.evidence-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.evidence-stage {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: #0a1015;
+}
+
+.evidence-face {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evidence-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.evidence-img-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #101d26, #1b2a35);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.evidence-back {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: clamp(1.35rem, 4vw, 2.4rem);
+  background:
+    linear-gradient(135deg, #dfd4bd 0%, #cfc1a3 100%);
+  color: #261d14;
+}
+
+.postcard-date {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: #5b4834;
+  letter-spacing: 0.05em;
+}
+
+.postcard-handwriting {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.08rem, 1.8vw, 1.32rem);
+  line-height: 1.65;
+  color: #221910;
+  max-width: 48ch;
+}
+
+.evidence-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.evidence-origin {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.evidence-desc {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.evidence-annotation {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(20, 31, 40, 0.7);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #e4d9c3;
+}
+
+.evidence-transcript-box {
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(111, 167, 173, 0.35);
+  background: rgba(8, 17, 22, 0.86);
+}
+
+.evidence-transcript-label {
+  margin: 0 0 0.5rem;
+  font-size: 0.8rem;
+  color: var(--sea);
+}
+
+.evidence-transcript-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.transcript-line.is-active {
+  color: var(--text-primary);
+}
+
+.evidence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 640px) {
+  .evidence-grid {
+    grid-template-columns: 1fr;
+  }
+}

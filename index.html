@@ -95,6 +95,7 @@
         <main class="game-stage">
           <!-- Zone interactive du décor 2D Canvas -->
           <div id="viewport-frame" class="viewport-frame">
+            <img id="viewport-backdrop-img" class="viewport-backdrop-img" alt="" referrerpolicy="no-referrer" hidden />
             <div id="hotspot-layer" class="hotspot-layer" aria-label="Points d'observation dans la scène"></div>
             <div class="viewport-vignette" aria-hidden="true"></div>
             <div class="viewport-caption">
@@ -106,9 +107,38 @@
                 <strong id="inspection-title"></strong>
                 <button id="btn-close-inspection" class="icon-close-btn" type="button" aria-label="Fermer l'observation">×</button>
               </div>
+              <div id="inspection-media-wrap" class="inspection-media-wrap" hidden>
+                <img id="inspection-img" class="inspection-img" alt="" referrerpolicy="no-referrer" />
+              </div>
               <p id="inspection-text"></p>
+              <button id="btn-open-evidence" class="btn btn-subtle inspection-action-btn" type="button" hidden>
+                Examiner la pièce
+              </button>
             </div>
           </div>
+
+          <!-- Accordeur radio interactif (visible uniquement dans la salle radio) -->
+          <section id="radio-tuner-panel" class="radio-tuner-panel" aria-label="Accordeur radio analogique" hidden>
+            <div class="tuner-head">
+              <div>
+                <h2 class="tuner-title">Récepteur ondes courtes</h2>
+                <p id="tuner-status" class="tuner-status">Recherchez le signal sur la bande maritime (410–490 kHz)</p>
+              </div>
+              <div class="tuner-readout">
+                <span id="tuner-freq" class="mono-num tuner-freq">422 kHz</span>
+                <span id="tuner-signal" class="tuner-signal">Signal faible</span>
+              </div>
+            </div>
+            <canvas id="tuner-canvas" class="tuner-canvas" width="640" height="84" aria-hidden="true"></canvas>
+            <div class="tuner-controls">
+              <span class="mono-num tuner-bound">410 kHz</span>
+              <input id="tuner-slider" class="tuner-slider" type="range" min="410" max="490" step="1" value="422" aria-label="Fréquence en kilohertz" />
+              <span class="mono-num tuner-bound">490 kHz</span>
+            </div>
+            <p id="tuner-transcript" class="tuner-transcript" hidden>
+              « Ici Valmy. Confirmons position à trois milles. Dès que Varen aura brûlé les bandes du vieux gardien, on entre dans la passe. »
+            </p>
+          </section>
 
           <!-- Panneau narratif principal -->
           <article id="narrative-panel" class="narrative-panel" aria-live="polite">
@@ -275,6 +305,56 @@
           <div class="confirm-actions">
             <button id="btn-confirm-cancel" class="btn btn-ghost" type="button">Annuler</button>
             <button id="btn-confirm-ok" class="btn btn-primary" type="button">Recommencer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE D'EXAMEN (VISIONNEUSE D'INDICE / OBJET) -->
+    <div id="modal-evidence" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="evidence-title" hidden>
+      <div class="modal-panel modal-panel-lg">
+        <div class="modal-header">
+          <div>
+            <p id="evidence-stamp" class="evidence-stamp"></p>
+            <h2 id="evidence-title" class="modal-title"></h2>
+          </div>
+          <button id="btn-close-evidence" class="icon-close-btn" type="button" aria-label="Fermer la pièce">×</button>
+        </div>
+        <div class="modal-body evidence-body">
+          <div id="evidence-stage" class="evidence-stage">
+            <div id="evidence-front" class="evidence-face evidence-front">
+              <img id="evidence-img" class="evidence-img" alt="" referrerpolicy="no-referrer" />
+              <div id="evidence-img-fallback" class="evidence-img-fallback" hidden>
+                <span id="evidence-fallback-label"></span>
+              </div>
+            </div>
+            <div id="evidence-back" class="evidence-face evidence-back" hidden>
+              <p id="evidence-back-date" class="postcard-date"></p>
+              <p id="evidence-back-text" class="postcard-handwriting"></p>
+            </div>
+          </div>
+
+          <div class="evidence-info">
+            <p id="evidence-origin" class="evidence-origin"></p>
+            <p id="evidence-desc" class="evidence-desc"></p>
+            <p id="evidence-annotation" class="evidence-annotation" hidden></p>
+
+            <div id="evidence-transcript-box" class="evidence-transcript-box" hidden>
+              <p class="evidence-transcript-label">Transcription de la bande VHF</p>
+              <div id="evidence-transcript-lines" class="evidence-transcript-lines"></div>
+            </div>
+
+            <div class="evidence-actions">
+              <button id="btn-flip-evidence" class="btn btn-primary" type="button" hidden>
+                Retourner la carte postale
+              </button>
+              <button id="btn-play-tape" class="btn btn-primary" type="button" hidden>
+                Écouter l’enregistrement
+              </button>
+              <button id="btn-evidence-done" class="btn btn-ghost" type="button">
+                Fermer
+              </button>
+            </div>
           </div>
         </div>
       </div>

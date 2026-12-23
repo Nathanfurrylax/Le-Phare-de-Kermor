@@ -204,6 +204,60 @@ class SoundEngine {
     this.playTone({ freq: 880, duration: 0.09, type: 'sine', gain: 0.035, delay: 0.42 });
   }
 
+  playRadioTune(proximity) {
+    // proximity: 0 (loin) -> 1 (verrouillé sur 448 kHz)
+    const p = Math.max(0, Math.min(1, proximity));
+    const freq = 320 + p * 560 + (1 - p) * (Math.random() * 180 - 90);
+    this.playTone({
+      freq,
+      endFreq: freq * 0.98,
+      duration: 0.055,
+      type: p > 0.85 ? 'sine' : 'sawtooth',
+      gain: 0.014 + p * 0.02,
+    });
+  }
+
+  playRadioLock() {
+    this.playTone({ freq: 587.33, duration: 0.12, type: 'sine', gain: 0.06, delay: 0 });
+    this.playTone({ freq: 880, duration: 0.28, type: 'sine', gain: 0.07, delay: 0.1 });
+  }
+
+  playTapePlayback() {
+    if (!this.canPlay()) return;
+    // Souffle bande magnétique court + tonalités VHF
+    const duration = 2.6;
+    const bufferSize = Math.floor(this.ctx.sampleRate * duration);
+    const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i += 1) {
+      data[i] = (Math.random() * 2 - 1) * 0.12;
+    }
+    const src = this.ctx.createBufferSource();
+    src.buffer = buffer;
+
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = 1400;
+    bp.Q.value = 1.6;
+
+    const g = this.ctx.createGain();
+    const now = this.ctx.currentTime;
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.11, now + 0.12);
+    g.gain.setValueAtTime(0.09, now + duration - 0.2);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+    src.connect(bp);
+    bp.connect(g);
+    g.connect(this.masterGain);
+    src.start(now);
+
+    this.playTone({ freq: 1020, duration: 0.09, type: 'sine', gain: 0.03, delay: 0.15 });
+    this.playTone({ freq: 760, duration: 0.16, type: 'sine', gain: 0.025, delay: 0.72 });
+    this.playTone({ freq: 1020, duration: 0.11, type: 'sine', gain: 0.03, delay: 1.55 });
+    this.playTone({ freq: 520, duration: 0.14, type: 'triangle', gain: 0.028, delay: 2.2 });
+  }
+
   playTransition() {
     if (!this.canPlay()) return;
     this.playTone({ freq: 110, endFreq: 98, duration: 0.9, type: 'sine', gain: 0.055, delay: 0 });

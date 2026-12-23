@@ -31,18 +31,38 @@ export const CHARACTERS = {
   },
 };
 
+export const MEDIA_ASSETS = {
+  postcard: '/src/assets/images/kermor_postcard_clue_1798021144242.jpg',
+  tape: '/src/assets/images/kermor_evidence_tape_1798021144367.jpg',
+  journal: '/src/assets/images/kermor_journal_1979_1798021144648.jpg',
+  keys: '/src/assets/images/kermor_fresnel_key_1798021145244.jpg',
+  vial: '/src/assets/images/kermor_toxic_vial_1798021145384.jpg',
+  radio: '/src/assets/images/kermor_radio_448_1798021145733.jpg',
+};
+
 export const ITEMS = {
   carte_postale: {
     id: 'carte_postale',
     name: 'Carte postale de Tanguy',
     origin: 'Postée à Brest le 12 novembre',
+    image: MEDIA_ASSETS.postcard,
+    imageAlt: 'Carte postale ancienne du phare dans la tempête, posée sur une ardoise mouillée près d’une lanterne.',
+    artifactType: 'postcard',
+    stamp: 'Pièce A · Postée 72 h avant le naufrage',
     description:
       'Au dos d’une vue jaunie du phare par beau temps, une écriture tremblée : « La lumière ne s’éteint pas pour rien. Ne crois pas la capitainerie. Demande à Margot où dort le câble. »',
+    backText:
+      '« Claire — Si tu reçois ceci et que la lanterne s’éteint, ne crois ni la capitainerie ni l’homme venu par hélicoptère. Demande à Margot où dort le câble de la galerie basse. — Tanguy »',
+    backDate: 'Brest · 12 nov. 1987',
   },
   passe_capitainerie: {
     id: 'passe_capitainerie',
     name: 'Passe en laiton',
     origin: 'Taverne L’Ancre Noire',
+    image: MEDIA_ASSETS.keys,
+    imageAlt: 'Deux clés anciennes en laiton et en fer patiné reposant sur du granit breton humide.',
+    artifactType: 'artifact',
+    stamp: 'Pièce B · Gravée P.B.',
     description:
       'Un passe-partout lourd gravé des initiales P.B. Il ouvre la plupart des serrures de service du phare et de l’appentis du générateur.',
   },
@@ -50,13 +70,22 @@ export const ITEMS = {
     id: 'carnet_1979',
     name: 'Journal acoustique de 1979',
     origin: 'Dispensaire du Dr Kern',
+    image: MEDIA_ASSETS.journal,
+    imageAlt: 'Cahier océanographique ouvert de 1979 montrant des courbes sonar et une carte bathymétrique de fosse.',
+    artifactType: 'document',
+    stamp: 'Archive 1979 · Relevé confidentiel',
     description:
       'Un cahier quadrillé couvert de courbes de fréquences basses. Kern y note la découverte d’une faille résonante sous le plateau de Kermor, capable de renvoyer un écho à plus de deux cents milles.',
+    annotation: 'Note marginale au crayon : « Ne jamais activer le transducteur sous 20 Hz à marée haute — résonance mesurée jusqu’à Plymouth. »',
   },
   cle_citerne: {
     id: 'cle_citerne',
     name: 'Clé de la galerie maritime',
     origin: 'Remise par Margot ou découverte sous la trappe',
+    image: MEDIA_ASSETS.keys,
+    imageAlt: 'Clé en fer ancienne couverte d’humidité marine posée sur le granit.',
+    artifactType: 'artifact',
+    stamp: 'Accès · Ancien sémaphore',
     description:
       'Une longue clé de fer huilée. Tanguy s’en servait pour inspecter l’ancien couloir du sémaphore creusé dans le granit sous la cour.',
   },
@@ -64,6 +93,10 @@ export const ITEMS = {
     id: 'pince_coupe',
     name: 'Pince coupante isolée',
     origin: 'Appentis du générateur',
+    image: MEDIA_ASSETS.tape,
+    imageAlt: 'Pince coupante tachée de graisse noire à côté d’un boîtier étanche et d’une bobine magnétique.',
+    artifactType: 'artifact',
+    stamp: 'Scellé PV-7 · Graisse fraîche',
     description:
       'Une pince professionnelle encore enduite de graisse noire fraîche. Sur le manche est frappé le code PV-7 : le même marquage que sur la caisse de Nolan Varen.',
   },
@@ -71,6 +104,10 @@ export const ITEMS = {
     id: 'fiole_echantillon',
     name: 'Fiole d’eau irisée',
     origin: 'Cale de Kermor',
+    image: MEDIA_ASSETS.vial,
+    imageAlt: 'Fiole en verre bouchée de liège contenant une eau sombre aux reflets cuivrés sur de l’ardoise mouillée.',
+    artifactType: 'artifact',
+    stamp: 'Prélèvement · Récif nord',
     description:
       'Prélevée entre deux blocs de granit près des débris de L’Albatros. Le liquide laisse une pellicule cuivrée qui pique les yeux et n’a rien à voir avec du simple gazole.',
   },
@@ -78,13 +115,27 @@ export const ITEMS = {
     id: 'bobine_magnetique',
     name: 'Bobine magnétique originale',
     origin: 'Refuge de Tanguy',
+    image: MEDIA_ASSETS.tape,
+    imageAlt: 'Bobine magnétique analogique dans un boîtier étanche en métal humide.',
+    artifactType: 'audio',
+    stamp: 'Bande VHF · 02 h 14 à 02 h 47',
     description:
       'L’enregistrement intégral des échanges VHF de la nuit du naufrage. On y entend clairement l’ordre donné à la passerelle de L’Albatros d’éteindre son transpondeur.',
+    transcript: [
+      '[02:14] PASSERELLE ALBATROS — « Kermor, confirmez votre optique. On ne voit plus le faisceau dans le grain. »',
+      '[02:16] CANAL 448 kHz — « Coupez le transpondeur. Maintenez le cap 312 jusqu’à la fosse. Le remorqueur Valmy couvre la sortie. »',
+      '[02:19] TANGUY MORVAN — « Ici le phare ! Ils ont sectionné le câble en bas… quelqu’un m’entend ? »',
+      '[02:21] CANAL 448 kHz — « Silence radio immédiat. Aucune alerte ne quitte l’îlot. »',
+    ],
   },
   cle_lanterne: {
     id: 'cle_lanterne',
     name: 'Clé d’amorçage de Fresnel',
     origin: 'Cuisine du gardien ou chambre de veille',
+    image: MEDIA_ASSETS.keys,
+    imageAlt: 'Clé en laiton massif gravée reposant sur la roche humide.',
+    artifactType: 'artifact',
+    stamp: 'Optique · Verrou manuel',
     description:
       'Un cylindre de cuivre brossé indispensable pour court-circuiter le verrou de sécurité manuel et rallumer la grande lampe de la lanterne.',
   },
@@ -92,8 +143,13 @@ export const ITEMS = {
     id: 'coordonnees_semaphore',
     name: 'Plaque des coordonnées du sémaphore',
     origin: 'Salle des archives souterraines',
+    image: MEDIA_ASSETS.journal,
+    imageAlt: 'Relevé acoustique et tracé de la fosse des Sept-Îles à côté d’un compas en laiton.',
+    artifactType: 'document',
+    stamp: 'Azimut 312° · 18,4 Hz',
     description:
       'Une plaque rivetée indiquant l’azimut 312° et la fréquence de résonance 18,4 Hz du puits hydrophone scellé sous Kermor depuis 1979.',
+    annotation: 'Transmission sismique directe : impossible à brouiller par les relais radio côtiers.',
   },
 };
 
@@ -101,48 +157,72 @@ export const CLUES = {
   message_tanguy: {
     id: 'message_tanguy',
     title: 'L’avertissement du gardien',
+    image: MEDIA_ASSETS.postcard,
+    imageAlt: 'Carte postale jaunie du phare de Kermor sous la pluie.',
+    stamp: 'Indice 01 · Correspondance',
     summary:
       'Tanguy Morvan a posté sa carte avant la panne officielle. Il s’attendait déjà à ce que la lumière soit coupée.',
   },
   manifeste_faux: {
     id: 'manifeste_faux',
     title: 'Un manifeste falsifié',
+    image: MEDIA_ASSETS.vial,
+    imageAlt: 'Échantillon sombre et chaînes rouillées provenant de la zone du naufrage.',
+    stamp: 'Indice 02 · Cargaison',
     summary:
       'La capitainerie déclare du granit brut dans les cales de L’Albatros. Or le tirant d’eau du cargo était trop léger de près de deux cents tonnes.',
   },
   accord_kern: {
     id: 'accord_kern',
     title: 'La signature du Dr Kern',
+    image: MEDIA_ASSETS.journal,
+    imageAlt: 'Cahier ouvert de 1979 montrant des mesures sous-marines et des lunettes.',
+    stamp: 'Indice 03 · Archive 1979',
     summary:
       'En 1979, Henri Kern a paraphé un décret confidentiel autorisant l’enfouissement d’un dispositif d’écoute et des rejets industriels dans la fosse des Sept-Îles.',
   },
   cable_sectionne: {
     id: 'cable_sectionne',
     title: 'Sabotage depuis l’intérieur',
+    image: MEDIA_ASSETS.tape,
+    imageAlt: 'Pince isolée tachée de graisse noire près d’une boîte étanche.',
+    stamp: 'Indice 04 · Preuve matérielle',
     summary:
       'Le câble d’alimentation du phare n’a pas été arraché par la houle : il porte deux coupes nettes réalisées au sec, côté îlot.',
   },
   frequence_448: {
     id: 'frequence_448',
     title: 'Transmission sur 448 kHz',
+    image: MEDIA_ASSETS.radio,
+    imageAlt: 'Poste radio maritime ancien affichant une onde verte sur oscilloscope.',
+    stamp: 'Indice 05 · Interception radio',
     summary:
       'Quelqu’un émet toutes les trente minutes un bref signal chiffré vers une frégate stationnée hors des eaux côtières.',
   },
   cargaison_toxique: {
     id: 'cargaison_toxique',
     title: 'Les fûts de la fosse',
+    image: MEDIA_ASSETS.vial,
+    imageAlt: 'Fiole en verre contenant de l’eau irisée de résidus cuivrés.',
+    stamp: 'Indice 06 · Prélèvement',
     summary:
       'L’Albatros transportait des conteneurs de résidus chimiques qu’une société écran devait saborder à la faveur d’un « naufrage malheureux ».',
   },
   cachette_tanguy: {
     id: 'cachette_tanguy',
     title: 'La galerie du sémaphore',
+    image: MEDIA_ASSETS.keys,
+    imageAlt: 'Clé en fer ancienne de la galerie souterraine sur pierre mouillée.',
+    stamp: 'Indice 07 · Piste du gardien',
     summary:
       'Des traces de bottes fraîches et de l’huile chaude indiquent que Tanguy a fui sous terre avant l’arrivée de Nolan Varen.',
   },
   echo_profondeur: {
     id: 'echo_profondeur',
     title: 'L’anomalie de 1979',
+    image: MEDIA_ASSETS.journal,
+    imageAlt: 'Carte bathymétrique de la fosse et courbes acoustiques tracées à la main.',
+    stamp: 'Indice 08 · Hydrophone',
     summary:
       'Le sous-sol de Kermor abrite un ancien transducteur basse fréquence relié directement à la fosse. L’activer diffuserait l’écho d’alerte jusqu’à Brest et Plymouth.',
   },
@@ -173,6 +253,9 @@ export const SCENES = {
         x: 24,
         y: 66,
         title: 'Bouée de L’Albatros',
+        image: MEDIA_ASSETS.vial,
+        imageAlt: 'Eau sombre irisée de résidus près des débris côtiers.',
+        evidenceId: { type: 'clue', id: 'cargaison_toxique' },
         text: 'Le numéro de coque a été barré au goudron noir. Une odeur âcre, presque métallique, s’accroche encore aux cordages détrempés.',
         effects: {
           addClues: ['cargaison_toxique'],
@@ -480,6 +563,9 @@ export const SCENES = {
         x: 32,
         y: 50,
         title: 'Relevé de la fosse des Sept-Îles',
+        image: MEDIA_ASSETS.journal,
+        imageAlt: 'Relevé bathymétrique de la fosse et courbes acoustiques.',
+        evidenceId: { type: 'clue', id: 'echo_profondeur' },
         text: 'Un cercle rouge entoure une dépression profonde à trois milles de Kermor. Une note au crayon indique : « Profondeur 190 m — réverbération anormale. »',
         effects: {
           addClues: ['echo_profondeur'],
@@ -492,6 +578,9 @@ export const SCENES = {
         x: 70,
         y: 46,
         title: 'Carnet 1979 posé en travers',
+        image: MEDIA_ASSETS.journal,
+        imageAlt: 'Cahier océanographique de 1979 ouvert.',
+        evidenceId: { type: 'item', id: 'carnet_1979' },
         text: 'Sur la tranche, une étiquette jaunie : « Essais acoustiques — Sémaphore de Kermor ». La serrure est ouverte.',
         effects: {
           addItems: ['carnet_1979'],
@@ -637,6 +726,9 @@ export const SCENES = {
         x: 34,
         y: 64,
         title: 'Gaine sectionnée proprement',
+        image: MEDIA_ASSETS.tape,
+        imageAlt: 'Pince coupante tachée de graisse noire près d’un boîtier étanche.',
+        evidenceId: { type: 'clue', id: 'cable_sectionne' },
         text: 'Le cuivre est coupé en biseau net, à la pince lourde. Ce sabotage a été commis au sec, depuis l’île, et non par la tempête.',
         effects: {
           addClues: ['cable_sectionne'],
@@ -649,6 +741,9 @@ export const SCENES = {
         x: 68,
         y: 62,
         title: 'Bidon éventré dans les rochers',
+        image: MEDIA_ASSETS.vial,
+        imageAlt: 'Fiole en verre contenant de l’eau irisée.',
+        evidenceId: { type: 'item', id: 'fiole_echantillon' },
         text: 'Un mince film irisé s’écoule d’un cylindre dépourvu d’étiquette commerciale. Vous remplissez une petite fiole de verre.',
         effects: {
           addItems: ['fiole_echantillon'],
@@ -935,21 +1030,26 @@ export const SCENES = {
     location: 'Salle radio',
     visual: 'radio',
     mood: 'radio',
+    backdropImage: MEDIA_ASSETS.radio,
+    interactive: 'radio_tuner',
     caption: 'L’oscilloscope trace une onde verte régulière sur la paroi',
     progress: 65,
     speaker: null,
     paragraphs: [
-      'Deux émetteurs militaires occupent la table d’acajou. Le cadran principal est verrouillé sur <strong>448 kHz</strong>, une fréquence étrangère au réseau des Phares et Balises.',
+      'Deux émetteurs militaires occupent la table d’acajou. Le cadran principal cherche une fréquence étrangère au réseau des Phares et Balises — quelque part entre 410 et 490 kHz.',
       'Toutes les quelques secondes, une brève impulsion sonore fait vibrer la vitre du casque. Un carnet de code ouvert mentionne un navire en attente à quatre milles au large — prêt à effacer les débris de <em>L’Albatros</em> dès le signal « Mer d’huile ».',
-      'Le tiroir métallique sous la console est entrouvert, et l’écoutille de l’escalier de pierre mène autant vers les profondeurs que vers le sommet.',
+      'Utilisez l’accordeur ci-dessus pour caler la fréquence sur <strong>448 kHz</strong> et capter l’émission en clair, ou fouillez le tiroir entrouvert.',
     ],
     hotspots: [
       {
         id: 'hs_oscillo',
         label: 'Oscilloscope',
-        x: 32,
-        y: 48,
+        x: 28,
+        y: 44,
         title: 'Impulsion cryptée 448 kHz',
+        image: MEDIA_ASSETS.radio,
+        imageAlt: 'Oscilloscope analogique marin affichant une onde verte.',
+        evidenceId: { type: 'clue', id: 'frequence_448' },
         text: 'Le message boucle en continu : confirmation de la panne optique et ordre d’attente pour la récupération des fûts à 00 h 15.',
         effects: {
           addClues: ['frequence_448'],
@@ -959,9 +1059,12 @@ export const SCENES = {
       {
         id: 'hs_tiroir',
         label: 'Tiroir ouvert',
-        x: 70,
-        y: 66,
+        x: 74,
+        y: 64,
         title: 'Clé oubliée',
+        image: MEDIA_ASSETS.keys,
+        imageAlt: 'Clé en fer ancienne étiquetée Sémaphore.',
+        evidenceId: { type: 'item', id: 'cle_citerne' },
         text: 'Un double étiqueté « Sémaphore / Citerne » repose sous un paquet de cigarettes humide.',
         effects: {
           addItems: ['cle_citerne'],
@@ -999,6 +1102,7 @@ export const SCENES = {
     location: 'Salle radio',
     visual: 'radio',
     mood: 'radio',
+    backdropImage: MEDIA_ASSETS.radio,
     caption: 'Grésillements statiques et morse haché dans le casque',
     progress: 70,
     speaker: null,
